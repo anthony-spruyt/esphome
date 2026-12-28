@@ -5,19 +5,11 @@ services:
     volumes:
       - ~/esphome/config:/config
       - ~/esphome/build:/build
-    ports:
-      - "6052:6052"
     pull_policy: always
     tty: true
     restart: unless-stopped
     environment:
       - TZ=Australia/Melbourne
       - ESPHOME_BUILD_PATH=/build
-      - ESPHOME_DASHBOARD_USE_PING=true
     privileged: true
-    networks:
-      - esphome_network
-
-networks:
-  esphome_network:
-    driver: bridge
+    network_mode: host
