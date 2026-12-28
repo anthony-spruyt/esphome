@@ -6,13 +6,11 @@ esp32:
   board: esp32dev
 
 light:
-  # Backlight
   - platform: monochromatic
     output: backlight_pwm
     name: Display Backlight
     id: backlight
     restore_mode: ALWAYS_ON
-  # Set up the LED on the back
   - platform: rgb
     name: LED
     id: led
@@ -21,7 +19,6 @@ light:
     blue: output_blue
     restore_mode: ALWAYS_OFF
 
-# Configuration of the SPI bus for the display and touchscreen
 # The ESP32-2432S028R uses separate SPI buses for display and touch
 spi:
   - id: tft
@@ -50,22 +47,18 @@ output:
     pin: GPIO17
     inverted: true
 
-# Display is used as 240x320 by default so we rotate it to 0°
 display:
-  - platform: ili9xxx
-    model: ILI9341
+  - platform: mipi_spi
+    model: ESP32-2432S028
     id: yellow_screen
     spi_id: tft
-    cs_pin: GPIO15
-    dc_pin: GPIO2
     rotation: 0
-    dimensions:
-      height: 240
-      width: 320
+    # Keep the WxH form: a width/height mapping is checked against the model's 240x320 and rejected
+    dimensions: 320x240
     invert_colors: false
     auto_clear_enabled: false
     update_interval: never
-    # ATTENTION: Only if you see shifted colors, change from bgr to rgb
+    # The panel is wired RGB; the model defaults to BGR
     color_order: rgb
 
 touchscreen:
